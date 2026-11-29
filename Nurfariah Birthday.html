@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:linear-gradient(160deg,#ffe3ee,#ffc2d9) fixed; overflow-x:hidden;
+         font-family:'Dancing Script',cursive; color:#a3245c; text-align:center; }
+  #depan, #surat, #galeri { position:relative; z-index:1; padding:20px; }
+  .sampul { font-size:110px; animation:goyang 1.5s ease-in-out infinite; }
+  button { font:700 26px 'Dancing Script',cursive; padding:10px 34px; border:0;
+           border-radius:40px; background:#e8487f; color:#fff; cursor:pointer; }
+  #surat { display:none; box-sizing:border-box; width:min(90vw,420px); margin:20px;
+           background:#fff; border-radius:20px; font-size:24px; line-height:1.5;
+           box-shadow:0 10px 30px rgba(163,36,92,.25); animation:naik 1s ease both; }
+  #next { visibility:hidden; margin-bottom:10px; }
+  #galeri { display:none; width:min(100%,400px); box-sizing:border-box; animation:naik 1s ease both; }
+  #galeri img { display:block; box-sizing:border-box; width:100%; margin:0 0 24px;
+                padding:10px 10px 36px; background:#fff; border-radius:6px;
+                box-shadow:0 10px 30px rgba(163,36,92,.25); }
+  .hati { position:fixed; bottom:-40px; animation:apung linear forwards; pointer-events:none; }
+  @keyframes goyang { 50% { transform:rotate(8deg) scale(1.08); } }
+  @keyframes naik { from { opacity:0; transform:translateY(60px) scale(.8); } }
+  @keyframes apung { to { transform:translateY(-115vh) rotate(40deg); } }
+</style>
+</head>
+<body>
+  <div id="depan">
+    <div class="sampul">💌</div>
+    <h2>You've got a letter</h2>
+    <button id="masuk">Enter Here</button>
+  </div>
+
+  <div id="surat">
+    <h2>Happy birthday, Nurfariah 🩷</h2>
+    <p>I may not say it often, but I'm so thankful you're my sister.</p>
+    <p>Thank you for every little thing you do, even the things I forget to thank you for.</p>
+    <p>I hope life is as kind to you as you deserve.</p>
+    <p>I love you, always 💕</p>
+    <button id="next">Next</button>
+  </div>
+
+  <div id="galeri">
+    <h2>My pretty sister 🩷</h2>
+    <img src="foto1.jpg" alt="Gambar 1">
+    <img src="foto2.jpg" alt="Gambar 2">
+    <img src="foto3.jpg" alt="Gambar 3">
+  </div>
+
+<script>
+  const el = id => document.getElementById(id);
+  el("masuk").onclick = () => {
+    el("depan").style.display = "none";
+    el("surat").style.display = "block";
+    setTimeout(() => el("next").style.visibility = "visible", 5000);
+  };
+  el("next").onclick = () => {
+    el("surat").style.display = "none";
+    el("galeri").style.display = "block";
+    scrollTo(0, 0);
+  };
+
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "hati";
+    h.textContent = ["🩷","💕","💟"][Math.floor(Math.random() * 3)];
+    h.style.left = Math.random() * 92 + "vw";
+    h.style.fontSize = 16 + Math.random() * 20 + "px";
+    h.style.animationDuration = 4 + Math.random() * 4 + "s";
+    h.onanimationend = () => h.remove();
+    document.body.appendChild(h);
+  }, 350);
+</script>
+</body>
+</html>

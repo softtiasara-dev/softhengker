@@ -1,8 +1,16 @@
-export async function onRequest({ request, env, next }) {
+function toBase64Utf8(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+export async function onRequest(context) {
+  const { request, env } = context;
   const username = env.SITE_USERNAME;
   const password = env.SITE_PASSWORD;
 
-  // Fail closed if the password secrets have not been configured.
+  // Fail closed until both secrets are configured in Cloudflare Pages.
   if (!username || !password) {
     return new Response("Site password is not configured.", {
       status: 503,
@@ -10,7 +18,7 @@ export async function onRequest({ request, env, next }) {
     });
   }
 
-  const expected = "Basic " + btoa(username + ":" + password);
+  const expected = "Basic " + toBase64Utf8(username + ":" + password);
   const supplied = request.headers.get("Authorization") || "";
 
   if (supplied !== expected) {
@@ -23,5 +31,5 @@ export async function onRequest({ request, env, next }) {
     });
   }
 
-  return next();
+  return context.next();
 }

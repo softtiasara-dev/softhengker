@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zyla's Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg,#ffe3ee,#ffc2d9) fixed;
+    overflow-x: hidden;
+    font-family: 'Dancing Script', cursive;
+    color: #a3245c;
+    text-align: center;
+  }
+  #depan, #surat, #galeri { position: relative; z-index: 1; padding: 20px; }
+  .sampul { font-size: 110px; animation: goyang 1.5s ease-in-out infinite; }
+  button {
+    font: 700 26px 'Dancing Script', cursive;
+    padding: 10px 34px;
+    border: 0;
+    border-radius: 40px;
+    background: #e8487f;
+    color: #fff;
+    cursor: pointer;
+  }
+  #surat {
+    display: none;
+    width: min(90vw,420px);
+    margin: 20px;
+    background: #fff;
+    border-radius: 20px;
+    font-size: 24px;
+    line-height: 1.5;
+    box-shadow: 0 10px 30px rgba(163,36,92,.25);
+    animation: naik 1s ease both;
+  }
+  #next { visibility: hidden; margin-bottom: 10px; }
+  #galeri {
+    display: none;
+    width: min(100%,440px);
+    padding: 20px;
+    animation: naik 1s ease both;
+  }
+  .foto {
+    margin: 0 0 26px;
+    padding: 12px 12px 16px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(163,36,92,.25);
+  }
+  .foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+  .caption {
+    margin: 14px 4px 0;
+    font-size: 25px;
+    line-height: 1.35;
+    color: #a3245c;
+  }
+  .hati {
+    position: fixed;
+    bottom: -40px;
+    animation: apung linear forwards;
+    pointer-events: none;
+  }
+  @keyframes goyang { 50% { transform: rotate(8deg) scale(1.08); } }
+  @keyframes naik { from { opacity: 0; transform: translateY(60px) scale(.8); } }
+  @keyframes apung { to { transform: translateY(-115vh) rotate(40deg); } }
+</style>
+</head>
+<body>
+  <div id="depan">
+    <div class="sampul">💌</div>
+    <h2>You've got a letter</h2>
+    <button id="masuk">Enter Here</button>
+  </div>
+
+  <div id="surat">
+    <h2>Happy birthday, Zyla 🩷</h2>
+    <p>I may not say it often, but I'm so thankful you're my sister.</p>
+    <p>Thank you for every little thing you do, even the things I forget to thank you for.</p>
+    <p>I hope life is as kind to you as you deserve.</p>
+    <p>I love you, always 💕</p>
+    <button id="next">Next</button>
+  </div>
+
+  <div id="galeri">
+    <h2>My pretty sister 🩷</h2>
+
+    <figure class="foto">
+      <img src="pic1.jpeg" alt="A beautiful birthday photo of my sister">
+      <figcaption class="caption">To the prettiest kakak, happy birthday! Someone as beautiful as you deserves all the happiness in this world. ❤️</figcaption>
+    </figure>
+
+    <figure class="foto">
+      <img src="pic2.jpeg" alt="A lovely photo of my sister">
+      <figcaption class="caption">Thank you for being such a wonderful sister. Your kindness, love and presence make life so much more beautiful. I’m lucky to have you as my kakak. 🥹💕</figcaption>
+    </figure>
+
+    <figure class="foto">
+      <img src="pic3.jpeg" alt="Another special birthday photo of my sister">
+      <figcaption class="caption">May your days always be filled with happiness, love and endless blessings. Keep shining, keep smiling and never stop being the amazing person you are. Love you always, kakak! 💗</figcaption>
+    </figure>
+  </div>
+
+<script>
+  const el = id => document.getElementById(id);
+
+  el("masuk").onclick = () => {
+    el("depan").style.display = "none";
+    el("surat").style.display = "block";
+    setTimeout(() => el("next").style.visibility = "visible", 5000);
+  };
+
+  el("next").onclick = () => {
+    el("surat").style.display = "none";
+    el("galeri").style.display = "block";
+    scrollTo(0, 0);
+  };
+
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "hati";
+    h.textContent = ["🩷","💕","💟"][Math.floor(Math.random() * 3)];
+    h.style.left = Math.random() * 92 + "vw";
+    h.style.fontSize = 16 + Math.random() * 20 + "px";
+    h.style.animationDuration = 4 + Math.random() * 4 + "s";
+    h.onanimationend = () => h.remove();
+    document.body.appendChild(h);
+  }, 350);
+</script>
+</body>
+</html>
